@@ -13,11 +13,19 @@ application topology mapping
 Prometheus, Splunk (good to have)
 
 
+Kubernetes: 
+- Servish mesh - Istio (mostly used in industry), Linkerd (optional)
+- Native k8s services of cloud (aws eks, azure aks)
+- chaos engineering - breaking things and again resolving system
+
 Cloud - ( we want pro level between aws and azure )
 - learn advanced aws and azure service - write i know only basic services 
+- Native k8s services of cloud (aws eks, azure aks)
 - load balancer, web application firewall, 
 - check complicated architectures on aws and azure 
-
+- Cloud-native monitoring integration (CloudWatch, Azure Monitor, Google
+- Cloud Operations Suite) alongside third-party APM tools
+- Understanding of cloud security, scalability, and resiliency patterns
 
 CICD tools - Github Action 
 - so 90% of deloitte customers are using github actions 
