@@ -43,3 +43,7 @@ Development - Python
 - we should be have python development but at last because after 6 month of joining I'll be also going to looking for AI related stufff
 - and having python Development skill will stand out me from the croud while apraisal
 
+
+
+
+timetable - 26, 28, 29, 30
