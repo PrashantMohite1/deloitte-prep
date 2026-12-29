@@ -20,8 +20,6 @@
 
 ### Monitoring vs Observability vs APM
 
-
-
 ### What is difference between Monitoring, Observability and APM (application performance monitoring)
 
 - Monitoring: Tells you what is happening in your system.
@@ -183,3 +181,101 @@ Example:
 This means 95% of requests completed in 800 ms or less, while 5% took longer.
 
 Interview tip: p95 and p99 help identify poor experiences affecting slower requests, even when average response time looks healthy.
+
+
+
+### Automatic vs Manual Instrumentation
+
+Automatic instrumentation uses an APM agent to capture supported application operations such as HTTP requests and database calls without requiring extensive code changes. Manual instrumentation involves adding custom instrumentation to measure specific business operations
+
+A. Automatic instrumentation
+Imagine you have a Java Spring Boot application.
+
+You install an APM Java agent.
+
+For example, with a Java application:
+```
+java -javaagent:/opt/newrelic/newrelic.jar \
+     -jar application.jar
+
+```
+What does -javaagent do?
+
+It tells the Java Virtual Machine (JVM) to load the agent when starting the application.
+
+The agent can use Java instrumentation and bytecode transformation to observe supported framework and library operations.
+
+For example, it may automatically monitor:
+- HTTP requests.
+- Spring MVC controllers.
+- JDBC database calls.
+- Supported HTTP client calls.
+- Exceptions.
+You generally don't need to modify every controller or database method yourself
+
+
+
+B. Manual instrumentation
+Now imagine you have a custom business method:
+```
+public void processCustomerOrder() {
+
+    validateCustomer();
+
+    calculateDiscount();
+
+    processPayment();
+
+    sendConfirmationEmail();
+}
+```
+
+You want to know exactly how much time calculateDiscount() takes.
+
+Your APM agent might not automatically create a useful separate span for this custom business operation.
+
+You can add manual instrumentation using the monitoring platform's API or an OpenTelemetry API.
+
+Conceptually:
+```
+startSpan("calculateDiscount");
+
+calculateDiscount();
+
+endSpan();
+```
+
+This is simplified pseudocode, not a complete implementation.
+
+You are telling the monitoring system:
+
+"Start measuring this operation and record its execution time."
+
+### DIstributed tracing 
+Distributed tracing tracks a single request as it travels across multiple services.
+
+
+### Trace ID, Span ID and Parent Span ID
+The important relationship is:
+- Trace ID = Identifies the complete request.
+- Span ID = Identifies an individual operation.
+- Parent Span ID = Identifies the operation that started the child operation.
+
+
+
+### What is context propagation?
+
+This is where the previous concepts become practical.
+Imagine Order Service sends an HTTP request to Payment Service.
+How will Payment Service know that this request belongs to the same distributed trace?
+The answer is context propagation.
+
+It means passing trace information from one service to another.
+
+For example:
+Order Service sends an HTTP request with a tracing header.
+
+Imp point: 
+If trace context is not propagated correctly, the APM platform may show separate traces instead of one connected distributed trace. This can happen with unsupported instrumentation or asynchronous messaging when context isn't carried across the boundary.
+
+

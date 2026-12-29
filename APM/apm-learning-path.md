@@ -42,6 +42,8 @@ Suggested schedule · approximately 1–2 hours per day
    - Configure alerts.
 
    Hands-on practice
+
+
 3. **Days 6–8: Dynatrace**
    - Explore the Playground.
    - Understand OneAgent.
@@ -98,24 +100,17 @@ For example:
 Example request: Place an order
 
 1. **API Gateway**
-
    Receives the HTTP request
 2. **Order Service**
-
    Validates the order
 3. **Payment Service**
-
    Processes payment
 4. **Database**
-
    Stores the order
-
 **Trace**
-
 Entire request journey
 
 **Span**
-
 One operation within the journey
 
 A trace can contain multiple spans. Each span represents an operation, with information such as its duration, service, parent relationship and status.
