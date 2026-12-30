@@ -56,3 +56,21 @@ common: &default_settings
 
 
 
+**Run the agent jar and application jar together**
+
+
+```
+cd C:\APM-Lab\spring-petclinic
+
+$appJar = Get-ChildItem .\target\spring-petclinic-*.jar |
+    Select-Object -First 1
+
+java "-javaagent:C:\tools\newrelic\newrelic.jar" `
+     -jar $appJar.FullName
+```
+
+
+check new relic dashboard
+- open `https://one.newrelic.com/`  >> 
+
+
