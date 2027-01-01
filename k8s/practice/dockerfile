@@ -1,0 +1,22 @@
+
+FROM maven:3.10.3-eclipse-temurin-17 AS builder
+WORKDIR /app
+RUN git clone https://github.com/spring-projects/spring-petclinic.git && \
+    cd /app/spring-petclinic && \
+    mvn clean package
+
+
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR app
+COPY --from=builder /app/spring-petclinic/target/spring-petclinic-4.0.0-SNAPSHOT.jar .
+ENTRYPOINT [ "java", "-jar", "spring-petclinic-4.0.0-SNAPSHOT.jar"]
+
+
+
+# aws ecr push 
+# aws ecr create-repository --repository-name spring-app --region ap-south-1
+# aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 
+# 394196400826.dkr.ecr.ap-south-1.amazonaws.com/spring-app
+
+# Get ECR registry details
+# aws ecr describe-registry

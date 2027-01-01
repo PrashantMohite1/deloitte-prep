@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: spring-app
+  labels:
+    app: spring-app
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: spring-app 
+
+  template:
+    metadata:
+      labels:
+        app: spring-app 
+    spec: 
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: spring-app
+          image: 394196400826.dkr.ecr.ap-south-1.amazonaws.com/spring-app:v1
+          imagePullPolicy: Always   #test ifnotpresent and always tag
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
