@@ -1,3 +1,20 @@
+
+### SLI, SLO, SLA, and Error Budget
+
+
+> SLI, SLO, SLA, and Error Budget are SRE concepts used to manage application reliability.
+>
+> SLI is the actual metric we measure, such as availability, latency, or error rate.
+>
+> SLO is the internal reliability target we want to achieve, such as 99.9% availability.
+>
+> SLA is the formal agreement with customers that defines the promised service level and consequences if we fail to meet it.
+>
+> Error Budget is the amount of unreliability we can tolerate while meeting our SLO. For example, with a 99.9% availability SLO, we have a 0.1% error budget. If we exhaust this budget, we prioritize reliability improvements over risky feature releases.
+
+
+
+
 ### must-know topics for an APM/Observability engineer.
 
 | Topic                       | What you need to understand                                    |
@@ -37,6 +54,7 @@ Observability has a broader scope. It helps us understand the overall behaviour 
 
 APM : 
 APM focuses specifically on application performance. It helps us monitor API response times, transaction performance, error rates and dependencies between microservices.
+
 
 ##### If you already have an observability setup, why would you need an APM tool?
 
