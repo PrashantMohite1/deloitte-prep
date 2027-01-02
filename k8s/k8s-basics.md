@@ -8,14 +8,62 @@ By default, the scheduler will not place a pod on a tainted node unless that pod
 Toleration – Allow a Pod to use the tainted Node
 
 
-**1. nodeSelector** (simplest)
+
+**Three types of taint effects**
+
+This is important for production Kubernetes.
+
+| Effect             | Meaning                                                                                                               |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `NoSchedule`       | New Pods without matching toleration cannot be scheduled on the Node.                                                 |
+| `PreferNoSchedule` | Kubernetes tries to avoid scheduling Pods without matching toleration, but may still schedule them.                   |
+| `NoExecute`        | Pods without matching toleration are evicted from the Node; new Pods without toleration are also not scheduled there. |
+
+##### Taint vs Toleration
+
+| Taint                                    | Toleration                              |
+| ---------------------------------------- | --------------------------------------- |
+| Applied to a Node                        | Applied to a Pod                        |
+| Restricts scheduling                     | Allows a Pod to tolerate a taint        |
+| Defines the restriction                  | Matches the restriction                 |
+| Example: `dedicated=database:NoSchedule` | Matches `dedicated=database:NoSchedule` |
+
+**Important:** Toleration does not force a Pod to run on a particular Node. To select a particular Node, use `nodeSelector` or node affinity along with tolerations.
+
+
+
+### If we have taint and toleration then why do we need nodeselector
+
+Let's say I have a Kubernetes cluster with three worker nodes:
+- Node 1: General application workloads.
+- Node 2: General application workloads.
+- Node 3: Dedicated for database workloads.
+Now, I want my database Pod to run only on Node 3, and I don't want other application Pods to run on Node 3.
+
+First, I apply a taint on Node 3:
+kubectl taint nodes node-3 dedicated=database:NoSchedule
+This tells Kubernetes not to schedule Pods on Node 3 unless they have a matching toleration.
+
+Next, I add a matching toleration to my database Pod. This allows the database Pod to run on Node 3.
+
+But there is one problem: toleration only gives permission. It doesn't guarantee that the database Pod will run on Node 3. Kubernetes can still schedule it on Node 1 or Node 2.
+
+So, I use nodeSelector. I label Node 3:
+kubectl label nodes node-3 app=database
+Then I add this to my database Pod specification:
+nodeSelector:
+  app: database
+Now Kubernetes knows that the database Pod should run only on Node 3.
+
+
+**nodeSelector** (simplest)
 Pod runs only on nodes with a matching label.
 ```yaml
 nodeSelector:
   disktype: ssd
 ```
 
-**2. Node affinity** (nodeSelector with more power)
+** Node affinity** (nodeSelector with more power)
 Supports operators (`In`, `NotIn`, `Exists`) and soft preferences.
 - `requiredDuringSchedulingIgnoredDuringExecution`: hard rule
 - `preferredDuringSchedulingIgnoredDuringExecution`: soft rule
